@@ -1,0 +1,56 @@
+### model
+model_name_or_path: /path/to/Qwen3-VL-8B-Instruct
+image_max_pixels: 268324
+#video_maxlen: 32
+#video_max_pixels: 65536
+#video_fps: 1
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+#train_mm_proj_only: false
+trust_remote_code: true
+use_v1_kernels: true
+flash_attn: fa2
+deepspeed: LlamaFactory-0.9.4/examples/deepspeed/ds_z2_config.json
+
+### method
+stage: rm
+do_train: true
+finetuning_type: full
+disable_gradient_checkpointing: false
+
+### dataset
+dataset: train_dataset_name
+dataset_dir: /path/to/data_dir
+template: qwen3_vl_nothink
+cutoff_len: 7168
+overwrite_cache: true
+preprocessing_num_workers: 256
+dataloader_num_workers: 64
+
+### output
+output_dir: /path/to/output_dir
+logging_steps: 1
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: true
+report_to: none  # choices: [none, wandb, tensorboard, swanlab, mlflow]
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-5
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+seed: 42
+
+### eval
+# eval_dataset: alpaca_en_demo
+val_size: 0.005
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 50
